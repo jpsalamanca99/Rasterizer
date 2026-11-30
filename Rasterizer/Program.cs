@@ -14,7 +14,8 @@ namespace app
                 { "TestImage", RenderTestImage },
                 { "SingleTrinagle", RenderSingleTriangle },
                 { "RandomTrinagles", RenderRandomTriangles },
-                { "Cube", RenderPerspectiveCube }
+                { "Cube", RenderPerspectiveCube },
+                { "Monkey", RenderMonkey }
             };
 
             if (argumentMethodMapper.ContainsKey(args[0]))
@@ -84,7 +85,7 @@ namespace app
 
             RenderObject cube = ObjParser.ToRenderObject(cubeObjFilePath);
             Camera camera = new(new(0, 0, 0), cameraFiledOfView, new(width, height));
-            PerspectiveCubeDrawer drawer = new(width, height, cube);
+            PerspectiveDrawer drawer = new(width, height, cube);
             float3 cubePosition = new(0f, 0f, 3f);
             float3 cubeRotation = new(0f, 2f, 0f);
             cube.UpdateObjectPosition(cubePosition);
@@ -94,8 +95,11 @@ namespace app
             {
                 long startTime = Stopwatch.GetTimestamp();
 
-                float3[,] image = drawer.DrawCube(camera);
-                cube.RotateObject(cubeRotation);
+                float3[,] image = drawer.Draw(camera);
+                if(i < 60) cube.RotateObject(cubeRotation);
+                if(i >= 60 && i < 120) cube.RotateObject(new(2f, 0f, 0f));
+                if(i >= 120 && i < 150 ) cube.TranslateObject(new (0f, 0f, 2f));
+                if(i >= 150 ) cube.TranslateObject(new (0f, 0f, -2f));
 
                 BMPFileWriter.BuildSingleFile(image, folderPath, "frame" + (i + 1) + ".txt", i);
 
@@ -105,6 +109,47 @@ namespace app
             Console.WriteLine("Render finished");
             Console.WriteLine("Converting files");
             FileExtensionChanger.ChangeFilesExtensionInFolder(folderPath, ".bmp");
+            Console.WriteLine("Conversion finished");
+        }
+
+        static void RenderMonkey()
+        {
+            const int width = 1024;
+            const int height = 1024;
+            const float cameraFiledOfView = 60f;
+            const int numberOfFrames = 100;
+            const string objFilePath = ".\\Resources\\Monkey.obj";
+            const string outPutFolderPath = ".\\Output\\Monkey\\";
+
+            FolderCleaner.CleanFolder(outPutFolderPath);
+
+            RenderObject monkey = ObjParser.ToRenderObject(objFilePath);
+            Camera camera = new(new(0, 0, 0), cameraFiledOfView, new(width, height));
+            PerspectiveDrawer drawer = new(width, height, monkey);
+            float3 position = new(0f, 0f, 3f);
+            float3 rotation = new(0f, 3f, 0f);
+            monkey.UpdateObjectPosition(position);
+
+            Console.WriteLine("Starting render");
+            for (int i = 0; i < numberOfFrames; i++)
+            {
+                long startTime = Stopwatch.GetTimestamp();
+
+                float3[,] image = drawer.Draw(camera);
+                monkey.RotateObject(rotation);
+                // if(i < 60) monkey.RotateObject(rotation);
+                // if(i >= 60 && i < 120) monkey.RotateObject(new(2f, 0f, 0f));
+                // if(i >= 120 && i < 150 ) monkey.TranslateObject(new (0f, 0f, 2f));
+                // if(i >= 150 ) monkey.TranslateObject(new (0f, 0f, -2f));
+
+                BMPFileWriter.BuildSingleFile(image, outPutFolderPath, "frame" + (i + 1) + ".txt", i);
+
+                TimeSpan elapsedTime = Stopwatch.GetElapsedTime(startTime);
+                Console.WriteLine("Frame " + i + " rendered in " + elapsedTime.Seconds + " s");
+            }
+            Console.WriteLine("Render finished");
+            Console.WriteLine("Converting files");
+            FileExtensionChanger.ChangeFilesExtensionInFolder(outPutFolderPath, ".bmp");
             Console.WriteLine("Conversion finished");
         }
     }

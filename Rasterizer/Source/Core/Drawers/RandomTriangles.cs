@@ -32,9 +32,9 @@ class RandomTriangles
                 {
                     float3[] triangleVectors = GetTriangleVectors(triangles[i].pointA, triangles[i].pointB, triangles[i].pointC);
                     float3[] pointVectors = GetPointVectors(triangles[i].pointA, triangles[i].pointB, triangles[i].pointC, new float3(x, y, 0));
-                    float3 ABxAP = VectorMath.CalculateCrossProduct(triangleVectors[0], pointVectors[0]);
-                    float3 BCxBP = VectorMath.CalculateCrossProduct(triangleVectors[1], pointVectors[1]);
-                    float3 CAxCP = VectorMath.CalculateCrossProduct(triangleVectors[2], pointVectors[2]);
+                    float3 ABxAP = VectorMath.CrossProduct(triangleVectors[0], pointVectors[0]);
+                    float3 BCxBP = VectorMath.CrossProduct(triangleVectors[1], pointVectors[1]);
+                    float3 CAxCP = VectorMath.CrossProduct(triangleVectors[2], pointVectors[2]);
                     bool inside = Math.Sign(ABxAP.z) == Math.Sign(BCxBP.z) && Math.Sign(ABxAP.z) == Math.Sign(CAxCP.z);
                     if (inside)
                     {

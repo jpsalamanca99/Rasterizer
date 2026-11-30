@@ -32,12 +32,13 @@ class RenderObject(List<float3> vertexes, List<Triangle> faces, float3 position)
         (float3 ihat, float3 jhat, float3 khat) = transform.GetUnitVectors();
         for (int i = 0; i < faces.Length; i++)
         {
-            transformedFaces.Add(new Triangle(
+            Triangle t = new Triangle(
                 TransformVertexToVirtualSpace(faces[i].pointA, ihat, jhat, khat),
                 TransformVertexToVirtualSpace(faces[i].pointB, ihat, jhat, khat),
                 TransformVertexToVirtualSpace(faces[i].pointC, ihat, jhat, khat),
                 faces[i].color
-            ));
+            );
+            transformedFaces.Add(t);
         }
 
         return transformedFaces;
@@ -46,15 +47,15 @@ class RenderObject(List<float3> vertexes, List<Triangle> faces, float3 position)
     private float3 TransformVertexToVirtualSpace(float3 vertex, float3 ihat, float3 jhat, float3 khat)
     {
         float3 transformedVertex = new(0, 0, 0);
-        float3 scaledIHat = VectorMath.EscaleVector(ihat, vertex.x);
-        float3 scaledJHat = VectorMath.EscaleVector(jhat, vertex.y);
-        float3 scaledKHat = VectorMath.EscaleVector(khat, vertex.z);
-        float3 sum = VectorMath.AddVectors(VectorMath.AddVectors(scaledIHat, scaledKHat), scaledJHat);
+        float3 scaledIHat = VectorMath.Escale(ihat, vertex.x);
+        float3 scaledJHat = VectorMath.Escale(jhat, vertex.y);
+        float3 scaledKHat = VectorMath.Escale(khat, vertex.z);
+        float3 sum = VectorMath.Add(VectorMath.Add(scaledIHat, scaledKHat), scaledJHat);
         transformedVertex.x = sum.x;
         transformedVertex.y = sum.y;
         transformedVertex.z = sum.z;
 
-        transformedVertex = VectorMath.AddVectors(transformedVertex, transform.Position);
+        transformedVertex = VectorMath.Add(transformedVertex, transform.Position);
 
         return transformedVertex;
     }

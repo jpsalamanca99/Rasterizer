@@ -1,4 +1,4 @@
-public class float3(float x, float y, float z)
+public struct float3(float x, float y, float z)
 {
     public float x = x;
     public float y = y;

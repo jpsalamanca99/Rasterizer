@@ -5,6 +5,8 @@ class Triangle
     public float3 pointC;
     public float3 color;
     public float3 speed;
+    public float2 maxCoordenates;
+    public float2 minCoordenates;
     private bool xSpeedChange;
     private bool ySpeedChange;
 
@@ -13,6 +15,8 @@ class Triangle
         this.pointA = pointA;
         this.pointB = pointB;
         this.pointC = pointC;
+        maxCoordenates = new(Math.Max(Math.Max(pointA.x, pointB.x), pointC.x), Math.Max(Math.Max(pointA.y, pointB.y), pointC.y));
+        minCoordenates = new(Math.Min(Math.Min(pointA.x, pointB.x), pointC.x), Math.Min(Math.Min(pointA.y, pointB.y), pointC.y));
         Random rnd = new Random();
         color = new(
             rnd.Next(1, 256),
@@ -27,6 +31,8 @@ class Triangle
         this.pointA = pointA;
         this.pointB = pointB;
         this.pointC = pointC;
+        maxCoordenates = new(Math.Max(Math.Max(pointA.x, pointB.x), pointC.x), Math.Max(Math.Max(pointA.y, pointB.y), pointC.y));
+        minCoordenates = new(Math.Min(Math.Min(pointA.x, pointB.x), pointC.x), Math.Min(Math.Min(pointA.y, pointB.y), pointC.y));
         this.color = color;
         Random rnd = new Random();
         speed = new(rnd.Next(0, 10), rnd.Next(0, 10), 0);
@@ -68,9 +74,9 @@ class Triangle
     public Triangle ToVirtualSpace(int scaleFactor, Transform transform)
     {
         return new Triangle(
-            VectorMath.AddVectors(VectorMath.EscaleVector(pointA, scaleFactor), transform.Position),
-            VectorMath.AddVectors(VectorMath.EscaleVector(pointB, scaleFactor), transform.Position),
-            VectorMath.AddVectors(VectorMath.EscaleVector(pointC, scaleFactor), transform.Position),
+            VectorMath.Add(VectorMath.Escale(pointA, scaleFactor), transform.Position),
+            VectorMath.Add(VectorMath.Escale(pointB, scaleFactor), transform.Position),
+            VectorMath.Add(VectorMath.Escale(pointC, scaleFactor), transform.Position),
             color
         );
     }

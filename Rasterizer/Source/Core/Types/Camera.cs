@@ -22,7 +22,7 @@ class Camera(float3 position, float fieldOfView, float2 resolution)
                 virtualSpaceFaces[i].color
             ));
         }
- 
+
         return projectedFaces;
     }
 
@@ -32,7 +32,7 @@ class Camera(float3 position, float fieldOfView, float2 resolution)
         float pixelsPerVirtualSpaceUnit = resolution.y / perspectiveScale / vertex.z;
 
         float3 pixelOffset = new float3(vertex.x * pixelsPerVirtualSpaceUnit, vertex.y * pixelsPerVirtualSpaceUnit, 0);
-        return new((resolution.x / 2) + pixelOffset.x, (resolution.y / 2) + pixelOffset.y, 0);
+        return new((resolution.x / 2) + pixelOffset.x, (resolution.y / 2) + pixelOffset.y, vertex.z);
     }
 
 }

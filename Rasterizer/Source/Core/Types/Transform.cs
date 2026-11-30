@@ -48,12 +48,12 @@ class Transform(float3 virtualSpaceInitialPosition)
 
     public void Move(float3 displacement)
     {
-        virtualSpacePosition = VectorMath.AddVectors(virtualSpacePosition, displacement);
+        virtualSpacePosition = VectorMath.Add(virtualSpacePosition, displacement);
     }
 
     public void Rotate(float3 incrementDegree)
     {
-        virtualSpaceRotation = VectorMath.AddVectors(virtualSpaceRotation, incrementDegree);
+        virtualSpaceRotation = VectorMath.Add(virtualSpaceRotation, incrementDegree);
     }
 
     public float3 Rotation { get => virtualSpaceRotation; set => virtualSpaceRotation = value; }
