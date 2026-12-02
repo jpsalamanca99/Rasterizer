@@ -27,3 +27,12 @@ C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterize
 C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\obj\Debug\net10.0\Rasterizer.genruntimeconfig.cache
 C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\obj\Debug\net10.0\ref\Rasterizer.dll
 C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\obj\Debug\net10.0\Rasterizer.sourcelink.json
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\Raylib-cs.dll
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\runtimes\browser-wasm\native\raylib.a
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\runtimes\linux-x64\native\libraylib.so
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\runtimes\osx-arm64\native\libraylib.dylib
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\runtimes\osx-x64\native\libraylib.dylib
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\runtimes\win-x64\native\raylib.dll
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\bin\Debug\net10.0\runtimes\win-x86\native\raylib.dll
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\obj\Debug\net10.0\Rasterizer.csproj.AssemblyReference.cache
+C:\Users\Juan Pablo\Documents\Proyectos\Ciencias\Programing\Rasterizer\Rasterizer\obj\Debug\net10.0\Rasterizer.csproj.Up2Date
